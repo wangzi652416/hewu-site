@@ -1,0 +1,391 @@
+@font-face  {
+      font-family: "ChengLi";
+      src: url("assets/chengli.woff2") format("woff2");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+@font-face  {
+      font-family: "FeiHua";
+      src: url("assets/qihei-body.woff2") format("woff2");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+.juice-scene-root{
+      --ink-blue: #1a2a3a;
+      --weave-blue: #466985;
+      --sky-blue: #d8eaf3;
+      --soft-pink: #ebd9dc;
+      --warm-white: #f7f4ef;
+      --ink: #0c141c;
+      --ink-muted: rgba(12, 20, 28, 0.72);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-cutout: #f4f3f0;
+      --card-shadow: rgba(26, 42, 58, 0.09);
+      --font-title: "ChengLi", "Songti SC", "STSong", serif;
+      --font-body: "FeiHua", "Songti SC", "STSong", serif;
+    }
+.juice-scene-root *,.juice-scene-root *::before,.juice-scene-root *::after{
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+.juice-scene-root{
+      background-color: var(--sky-blue);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+.juice-scene-root{
+      overflow-x: clip;
+      background: linear-gradient(180deg, var(--sky-blue) 0%, var(--soft-pink) 55%, var(--warm-white) 100%);
+    }
+.juice-scene-root .stage-track{
+      position: relative;
+      width: 100%;
+      height: 260svh;
+    }
+.juice-scene-root .stage-viewport{
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100svh;
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+.juice-scene-root .backdrop-layers{
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        rgba(216, 234, 243, 0.92) 0%,
+        rgba(235, 217, 220, 0.78) 58%,
+        rgba(247, 244, 239, 0.96) 100%
+      );
+    }
+.juice-scene-root .bg-landscape{
+      position: absolute;
+      left: -8%;
+      top: -8%;
+      width: 116%;
+      height: 116%;
+      transform: none;
+      object-fit: cover;
+      object-position: center bottom;
+      opacity: 0.72;
+      will-change: transform;
+    }
+.juice-scene-root .bg-foreground-tree{
+      position: absolute;
+      left: 50%;
+      bottom: -4%;
+      width: 106%;
+      max-height: 105%;
+      transform: translateX(-50%);
+      object-fit: cover;
+      object-position: center bottom;
+      opacity: 0.85;
+      will-change: transform;
+      z-index: 2;
+    }
+.juice-scene-root .bg-atmosphere{
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: radial-gradient(
+        circle at 50% 45%,
+        rgba(247, 244, 239, 0.52) 0%,
+        rgba(216, 234, 243, 0.22) 55%,
+        rgba(26, 42, 58, 0.08) 100%
+      );
+    }
+.juice-scene-root .center-stage{
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 780px;
+      padding: 0 24px;
+      text-align: center;
+      pointer-events: none;
+    }
+.juice-scene-root .hero-block{
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: transform, opacity, clip-path;
+    }
+.juice-scene-root .hero-title{
+      font-family: var(--font-title);
+      font-size: clamp(96px, 14svh, 176px);
+      line-height: 1.02;
+      font-weight: normal;
+      letter-spacing: -0.02em;
+      color: var(--ink-blue);
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+.juice-scene-root .title-char-mask{
+      display: block;
+      overflow: hidden;
+    }
+.juice-scene-root .title-char{
+      display: block;
+      will-change: transform, opacity;
+    }
+.juice-scene-root .hero-caption{
+      margin-top: 14px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.5;
+      letter-spacing: 0.16em;
+      color: var(--weave-blue);
+      text-transform: uppercase;
+    }
+.juice-scene-root .hero-intro{
+      margin-top: 16px;
+      font-family: var(--font-body);
+      font-size: clamp(16px, 2svh, 20px);
+      line-height: 1.8;
+      color: var(--ink);
+      letter-spacing: 0.06em;
+    }
+.juice-scene-root .narrative-01{
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      max-width: 660px;
+      padding: 0 24px;
+      opacity: 0;
+      pointer-events: none;
+    }
+.juice-scene-root .kicker{
+      font-family: var(--font-body);
+      font-size: 12px;
+      line-height: 1.6;
+      letter-spacing: 0.18em;
+      color: var(--weave-blue);
+      margin-bottom: 14px;
+    }
+.juice-scene-root .statement-line{
+      display: block;
+      font-family: var(--font-title);
+      font-size: clamp(22px, 3.2svh, 32px);
+      line-height: 1.65;
+      color: var(--ink-blue);
+      letter-spacing: 0.04em;
+      overflow: hidden;
+    }
+.juice-scene-root .statement-line > span{
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+.juice-scene-root .body-line{
+      margin-top: 16px;
+      font-family: var(--font-body);
+      font-size: clamp(14px, 1.8svh, 16px);
+      line-height: 1.85;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+    }
+.juice-scene-root .narrative-02{
+      position: absolute;
+      left: 50%;
+      top: 10svh;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 720px;
+      padding: 0 24px;
+      opacity: 0;
+      pointer-events: none;
+      text-align: center;
+    }
+.juice-scene-root .narrative-02 .statement-title{
+      font-family: var(--font-title);
+      font-size: clamp(28px, 4svh, 40px);
+      line-height: 1.35;
+      color: var(--ink-blue);
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+.juice-scene-root .narrative-02 .body-line{
+      margin-top: 8px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+.juice-scene-root .narrative-02 .cue-text{
+      margin-top: 12px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--weave-blue);
+    }
+.juice-scene-root .objects-stage{
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+    }
+.juice-scene-root .object-card{
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: clamp(148px, 14.5vw, 204px);
+      height: clamp(188px, 26svh, 246px);
+      background-color: var(--card-bg);
+      border: 1px solid rgba(70, 105, 133, 0.14);
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+      box-shadow: 0 10px 28px var(--card-shadow);
+      text-decoration: none;
+      color: var(--ink);
+      pointer-events: auto;
+      will-change: transform, opacity, left, top;
+      transition: box-shadow 220ms ease, border-color 220ms ease, translate 220ms ease;
+    }
+.juice-scene-root .object-card:hover{
+      box-shadow: 0 16px 36px rgba(26, 42, 58, 0.16);
+      border-color: rgba(70, 105, 133, 0.36);
+    }
+.juice-scene-root .object-card:focus-visible{
+      box-shadow: 0 16px 30px rgba(26, 42, 58, 0.18);
+      border-color: var(--weave-blue);
+    }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .juice-scene-root .object-card:hover{translate:0 -3px !important}
+ .juice-scene-root .object-card:hover .object-name{color:var(--weave-blue)}
+}
+/* Cotton-paper surface, backed by a photographed material sample. */
+.juice-scene-root .object-card{
+ background:#f7f4ef url('assets/card-paper.webp') center/320px 320px;
+ border:1px solid #d5cec2;
+ box-shadow:0 2px 0 #d4ccbe,0 3px 0 #bdb4a5,0 9px 18px #172a3824,inset 0 1px 0 #fffdf8;
+}
+.juice-scene-root .object-card .cutout-frame{
+ background:transparent;
+ border-radius:3px;
+ box-shadow:none;
+}
+.juice-scene-root .object-card:hover,.juice-scene-root .object-card:focus-visible{
+ border-color:#b8ac98;
+ box-shadow:0 2px 0 #d4ccbe,0 3px 0 #bdb4a5,0 14px 24px #172a3833,inset 0 1px 0 #fffdf8;
+}
+.juice-scene-root .cutout-img{user-select:none;-webkit-user-drag:none}
+@media(prefers-reduced-motion:reduce){
+ .juice-scene-root .object-card,.juice-scene-root .cutout-img{transition:none}
+}
+.juice-scene-root .object-card:focus-visible{
+      outline: 2px solid var(--ink-blue);
+      outline-offset: 3px;
+    }
+.juice-scene-root .cutout-frame{
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      background-color: var(--card-cutout);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+    }
+.juice-scene-root .cutout-img{
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+      display: block;
+      transition: transform 240ms ease;
+    }
+.juice-scene-root .object-card:hover .cutout-img{
+      transform: none;
+    }
+.juice-scene-root .object-name{
+      margin-top: 10px;
+      font-family: var(--font-body);
+      font-size: clamp(12px, 1.3vw, 15px);
+      line-height: 1.35;
+      color: var(--ink-blue);
+      letter-spacing: 0.04em;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+@media  (max-width: 900px), (prefers-reduced-motion: reduce) {.juice-scene-root .stage-track{
+        height: auto;
+        min-height: 100svh;
+      }
+.juice-scene-root .stage-viewport{
+        position: relative;
+        height: auto;
+        min-height: 100svh;
+        padding: 48px 16px 56px;
+        justify-content: flex-start;
+        gap: 32px;
+      }
+.juice-scene-root .center-stage{
+        position: static;
+        transform: none;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        pointer-events: auto;
+      }
+.juice-scene-root .hero-block,.juice-scene-root .narrative-01,.juice-scene-root .narrative-02{
+        position: static;
+        transform: none !important;
+        opacity: 1 !important;
+        clip-path: none !important;
+        padding: 0;
+        pointer-events: auto;
+      }
+.juice-scene-root .objects-stage{
+        position: static;
+        width: 100%;
+        max-width: 960px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        pointer-events: auto;
+      }
+.juice-scene-root .object-card{
+        position: static;
+        width: 100%;
+        height: 210px;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+}
+@media  (max-width: 600px) {.juice-scene-root .objects-stage{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+.juice-scene-root .object-card{
+        height: 186px;
+        padding: 10px;
+      }
+}
+/* 前景树延伸到画面之外，滚动时不露出图片边缘。 */
+@media (min-width:901px){
+ .juice-scene-root .bg-foreground-tree{left:0;top:-12%;bottom:auto;width:auto;height:140%;max-height:none;object-fit:contain;object-position:left center;transform:none}
+ .juice-scene-root .narrative-02{top:-4svh;max-width:780px}
+ .juice-scene-root .narrative-02 .statement-title{font-size:clamp(38px,5.2svh,56px);line-height:1.35}
+ .juice-scene-root .narrative-02 .body-line{font-size:clamp(16px,1.9svh,20px);max-width:700px}
+}
