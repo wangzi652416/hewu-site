@@ -183,3 +183,7 @@ html{background:var(--paper);color:var(--ink)}
 .cover-content{inset:max(11%,120px) 5% 8%}
 @media (min-width:1001px){.rearrange .qiqiao-scene{left:max(29%,calc(5% + min(17vw,23svh) + 140px))}}
 @media (min-width:651px) and (max-width:1000px){.rearrange .chapter-heading>p{position:static;writing-mode:horizontal-tb;height:auto;white-space:normal;margin:16px 0 0;font-size:18px;line-height:1.7}}
+
+/* v55 · “看见结构”页：去掉句末标点占位造成的视觉偏心，底部提示改为真正贴底 */
+.transition-stage h2 .punct{display:inline-block;margin-right:-1em}
+.transition-stage>span:last-child{position:absolute;left:0;right:0;bottom:calc(3% + 58px);text-align:center}

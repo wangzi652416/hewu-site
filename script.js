@@ -99,7 +99,13 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{document.querySelectorAll(
 // v54: 每个章节起点吸附——停下后若距章节边界足够近，就轻轻归位；
 // 轻滑会被回弹（离开一页需要多滑一点），连续滚动不受打断。
 let snapTimer=null,snapCool=0,snapBusy=false;
-function snapStarts(){return chapters.map(s=>Math.round(s.getBoundingClientRect().top+scrollY));}
+function snapStarts(){
+  const list=chapters.map(s=>Math.round(s.getBoundingClientRect().top+scrollY));
+  // 开场里的“揭晓”是一整页，但没有自己的 section：取开场最后一帧完整停住的位置
+  const j=document.querySelector('.journey');
+  if(j){const t=j.getBoundingClientRect().top+scrollY;list.push(Math.round(t+j.offsetHeight-innerHeight));}
+  return list;
+}
 function scheduleSnap(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   clearTimeout(snapTimer);
