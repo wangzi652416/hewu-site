@@ -177,3 +177,9 @@ html{background:var(--paper);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.curio{height:100svh}.curio-state{transition:none}}
 
 .curio .chapter-stage{overflow:clip}.curio-state img{filter:drop-shadow(0 16px 16px #081d263b)}
+
+/* v52 · 封面顶部网格与重组页竖排说明的修正 */
+.cover:after{inset:max(9%,96px) 4% 4%}
+.cover-content{inset:max(11%,120px) 5% 8%}
+@media (min-width:1001px){.rearrange .qiqiao-scene{left:max(29%,calc(5% + min(17vw,23svh) + 140px))}}
+@media (min-width:651px) and (max-width:1000px){.rearrange .chapter-heading>p{position:static;writing-mode:horizontal-tb;height:auto;white-space:normal;margin:16px 0 0;font-size:18px;line-height:1.7}}
