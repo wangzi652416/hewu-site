@@ -96,8 +96,27 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{
 });
 
 mm.add('(prefers-reduced-motion: no-preference)',()=>{document.querySelectorAll('.chapter-stage:has(.scenery-layer)').forEach(stage=>{gsap.fromTo(stage.querySelector('.scenery-far'),{yPercent:-3},{yPercent:3,ease:'none',scrollTrigger:{trigger:stage.parentElement,start:'top top',end:'bottom bottom',scrub:.8}});gsap.fromTo(stage.querySelector('.scenery-near'),{yPercent:5},{yPercent:-5,ease:'none',scrollTrigger:{trigger:stage.parentElement,start:'top top',end:'bottom bottom',scrub:.8}})})});
-// v53: 取消滚轮停止后的自动吸附——轻微滚动只走它自己的距离，不再被拉到章节边界
-// （如后续需要章节吸附，应改为每章一屏、带明确的 scroll-snap-stop，而不是滚动结束后再跳。）
+// v54: 每个章节起点吸附——停下后若距章节边界足够近，就轻轻归位；
+// 轻滑会被回弹（离开一页需要多滑一点），连续滚动不受打断。
+let snapTimer=null,snapCool=0,snapBusy=false;
+function snapStarts(){return chapters.map(s=>Math.round(s.getBoundingClientRect().top+scrollY));}
+function scheduleSnap(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  clearTimeout(snapTimer);
+  snapTimer=setTimeout(()=>{
+    if(dialog.open||document.hidden||snapBusy||performance.now()<snapCool)return;
+    const y=scrollY,radius=innerHeight*0.18;
+    let best=null,bestD=Infinity;
+    for(const start of snapStarts()){const d=Math.abs(start-y);if(d<bestD){bestD=d;best=start;}}
+    if(best!==null&&bestD>2&&bestD<=radius){
+      snapBusy=true;snapCool=performance.now()+800;
+      scrollTo({top:best,behavior:'smooth'});
+      setTimeout(()=>{snapBusy=false;},650);
+    }
+  },380);
+}
+addEventListener('scroll',scheduleSnap,{passive:true});
+addEventListener('wheel',scheduleSnap,{passive:true});
 mm.add('(prefers-reduced-motion: no-preference)',()=>{gsap.fromTo('.divide-sequence img',{clipPath:'inset(0 85% 0 0)'},{clipPath:'inset(0 0% 0 0)',ease:'none',scrollTrigger:{trigger:'#divide',start:'top top',end:'bottom bottom',scrub:true}})});
 
 mm.add('(prefers-reduced-motion: no-preference)',()=>{gsap.to('.diagram-two',{opacity:1,ease:'none',scrollTrigger:{trigger:'#rearrange',start:'top top',end:'bottom bottom',scrub:true}})});
