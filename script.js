@@ -96,7 +96,6 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{
 });
 
 mm.add('(prefers-reduced-motion: no-preference)',()=>{document.querySelectorAll('.chapter-stage:has(.scenery-layer)').forEach(stage=>{gsap.fromTo(stage.querySelector('.scenery-far'),{yPercent:-3},{yPercent:3,ease:'none',scrollTrigger:{trigger:stage.parentElement,start:'top top',end:'bottom bottom',scrub:.8}});gsap.fromTo(stage.querySelector('.scenery-near'),{yPercent:5},{yPercent:-5,ease:'none',scrollTrigger:{trigger:stage.parentElement,start:'top top',end:'bottom bottom',scrub:.8}})})});
-// Keep the natural scroll inside long scenes, but settle on nearby chapter starts in either direction.
 // v53: 取消滚轮停止后的自动吸附——轻微滚动只走它自己的距离，不再被拉到章节边界
 // （如后续需要章节吸附，应改为每章一屏、带明确的 scroll-snap-stop，而不是滚动结束后再跳。）
 mm.add('(prefers-reduced-motion: no-preference)',()=>{gsap.fromTo('.divide-sequence img',{clipPath:'inset(0 85% 0 0)'},{clipPath:'inset(0 0% 0 0)',ease:'none',scrollTrigger:{trigger:'#divide',start:'top top',end:'bottom bottom',scrub:true}})});
